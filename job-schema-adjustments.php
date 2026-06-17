@@ -1,8 +1,5 @@
 <?php
 
-$url = get_site_url();
-$site_default_location = ($url === "https://www.whistler-jobs.com") ? "Whistler" : (($url === "https://www.squamish-jobs.com") ? "Squamish": null);
-
 /* ---------------------------------------------------------------------------------------------
    ADD WPJM FIELDS
 --------------------------------------------------------------------------------------------- */
@@ -78,11 +75,13 @@ add_filter( 'wpjm_get_job_listing_structured_data', function( $data, $post ) {
     $postal_code = get_post_meta( $post->ID, '_job_postal_code', true );
     $street_address = get_post_meta( $post->ID, '_job_street_address', true );
     $locality = get_post_meta( $post->ID, '_job_location', true );
+    $url = get_site_url();
+    $site_default_location = ($url === "https://www.whistler-jobs.com") ? "Whistler" : (($url === "https://www.squamish-jobs.com") ? "Squamish": null);
     $data['jobLocation'] = [
         '@type' => 'Place',
         'address' => array_filter([
             '@type'           => 'PostalAddress',
-            'addressLocality' => $locality ?: $site_default_location ?: "Whistler",
+            'addressLocality' => $locality ?: $site_default_location ?: null,
             'addressRegion'   => 'BC',
             'addressCountry'  => 'CA',
             'postalCode'      => $postal_code ?: null,
