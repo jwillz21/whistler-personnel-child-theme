@@ -39,7 +39,10 @@ if ( $salary_min !== '' && $salary_max !== '' ) {
 	$salary_display = "$" . number_format( (float) $salary_min ) . " per " . $salary_unit;
 } elseif ( $salary_max !== '' ) {
 	$salary_display = "$" . number_format( (float) $salary_max ) . " per " . $salary_unit;
-} //else {
+} else {
+	$salary_display = "";
+}
+//else {
 	//$salary_display = "Salary not specified";
 //}
 
@@ -50,8 +53,8 @@ if ( $salary_min !== '' && $salary_max !== '' ) {
 		<div class="position">
 			<h3><?php wpjm_the_job_title(); ?></h3>
 			<div class="company">
-				<p class="job-listing-wage" style="margin-bottom: 5px;"><?php echo $salary_display; ?></p>
-				<?php the_company_tagline( '<span class="tagline" style="margin-left: 0px;">', '</span>' ); ?>
+				<p class="job-listing-wage" style="margin-bottom: 0px;font-size:16px;line-height:1.1;"><?php echo esc_html( $salary_display ); ?></p>
+				<?php the_company_tagline( '<span class="tagline" style="margin-left: 0px;font-size:16px;margin-top: 0px; line-height:1.1;">', '</span>' ); ?>
 			</div>
 		</div>
 		<div class="location">
@@ -63,7 +66,7 @@ if ( $salary_min !== '' && $salary_max !== '' ) {
 			<?php if ( get_option( 'job_manager_enable_types' ) ) { ?>
 				<?php $types = wpjm_get_the_job_types(); ?>
 				<?php if ( ! empty( $types ) ) : foreach ( $types as $type ) : ?>
-					<li class="job-type <?php echo esc_attr( sanitize_title( $type->slug ) ); ?>"><?php echo esc_html( $type->name ); ?></li>
+					<li class="job-type <?php echo esc_attr( sanitize_title( $type->slug ) ); ?>" style="font-size:16px;line-height:1.1;"><?php echo esc_html( $type->name ); ?></li>
 				<?php endforeach; endif; ?>
 			<?php } ?>
 
